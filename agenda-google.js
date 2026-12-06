@@ -3,7 +3,7 @@
 // ====================================
 
 // Cole aqui a URL do seu Google Apps Script (após fazer deploy)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhV03dsD_nzF-Kq8NbUEJNsvEgjeldzkPgJt28x2njgt5gPY60lxJa_i3UiZZ4sEzp/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUuQiqL7DxXBXJb2EJGx5z-HALAWpDgZDKuCSCieQ9HKPnNmKzbSmdRKs0kaWoRyg5/exec';
 
 // ====================================
 // NÃO EDITE DAQUI PRA BAIXO
