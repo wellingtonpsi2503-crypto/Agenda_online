@@ -5,6 +5,15 @@
 // Cole aqui a URL do seu Google Apps Script (após fazer deploy)
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlmtB52CriSurY9zMbKpVxi253VQJLec27vk9TnHJaK64k0B4gnxgEcwvtdhKG9IgJ/exec';
 
+// Datas sem atendimento (feriados/recesso). Formato: 'AAAA-MM-DD'.
+// Para liberar uma data, basta removê-la desta lista.
+const DATAS_BLOQUEADAS = new Set([
+    '2026-12-24',
+    '2026-12-25',
+    '2026-12-31',
+    '2027-01-01',
+]);
+
 // ====================================
 // NÃO EDITE DAQUI PRA BAIXO
 // ====================================
@@ -197,7 +206,7 @@ async function fetchAvailableDays() {
         if (!response.ok) throw new Error('Erro ao carregar dias disponíveis');
 
         const data = await response.json();
-        state.availableDays = data.dias;
+        state.availableDays = (data.dias || []).filter(day => !DATAS_BLOQUEADAS.has(day.data));
         renderCalendar();
     } catch (error) {
         console.error('Erro:', error);
